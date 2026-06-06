@@ -1,0 +1,70 @@
+import { useState } from 'react';
+
+function AuthForm() {
+  const [mode, setMode] = useState('signup');
+  const [form, setForm] = useState({ username: '', password: '' });
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (mode === 'signup') {
+      setMessage(`Account created for ${form.username}`);
+      setMode('login');
+      setForm({ username: form.username, password: '' });
+      return;
+    }
+
+    setMessage(`Welcome ${form.username}`);
+  };
+
+  return (
+    <main className="auth-page">
+      <section className="auth-card">
+        <h1>{mode === 'signup' ? 'Create Account' : 'Sign In'}</h1>
+
+        <form onSubmit={handleSubmit}>
+          <label>
+            <span>Username</span>
+            <input
+              value={form.username}
+              onChange={(e) => setForm({ ...form, username: e.target.value })}
+              required
+            />
+          </label>
+
+          <label>
+            <span>Password</span>
+            <input
+              type="password"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              required
+            />
+          </label>
+
+          {message && <p className="message">{message}</p>}
+
+          <button type="submit">
+            {mode === 'signup' ? 'Register' : 'Login'}
+          </button>
+        </form>
+
+        <p className="switch-text">
+          {mode === 'signup' ? 'Already have an account?' : 'Need an account?'}{' '}
+          <button
+            type="button"
+            onClick={() => {
+              setMessage('');
+              setMode(mode === 'signup' ? 'login' : 'signup');
+            }}
+          >
+            {mode === 'signup' ? 'Sign in' : 'Create account'}
+          </button>
+        </p>
+      </section>
+    </main>
+  );
+}
+
+export default AuthForm;
